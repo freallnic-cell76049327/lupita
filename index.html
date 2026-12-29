@@ -633,7 +633,7 @@ function openCuenta(){
     var imp = (idx === 0 ? fmt(i.q*i.price) : num(i.q*i.price));
     txt += i.q+' x '+i.name+'  '+imp+'\n';
   });
-  txt += '-----
+  txt += '
     
 -------------\nSUBTOTAL: '+fmt(sub)+'\n';
   if(IVA_ON) txt += 'IVA ('+PROP_PCT+'%): '+num(prop)+'\n';
