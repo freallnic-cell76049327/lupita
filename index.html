@@ -175,8 +175,8 @@ table.cnt td{padding:5px 2px;text-align:center;border-bottom:1px solid #241c15}
 <script>
 // === CONFIGURACIÓN: DUGOUT ===
 var CONFIG = {
-  key: 'dugout_pos_v11',
-  nombre: 'Dugout',
+  key: 'quinta_lupita_pos_v1',
+  nombre: 'Quinta Lupita',
   pie: '¡Gracias por su Visita!',
   vence: '2026-12-31',     // <-- Fecha de corte (Año-Mes-Día)
   avisoDias: 3,            // <-- Días antes para mostrar el aviso amarillo
@@ -187,7 +187,7 @@ var CONFIG = {
   meseros: ['Mesero 1', 'Mesero 2', 'Barra', 'Salón'],
   pinAdmin: '1234'
 };
-var ES_ADMIN = sessionStorage.getItem('dugout_admin') === '1';
+var ES_ADMIN = sessionStorage.getItem('lupita_admin') === '1';
 
 function actualizarBotonesAdmin(){
   document.querySelectorAll('#nav .solo-admin').forEach(function(b){
@@ -633,14 +633,16 @@ function openCuenta(){
     var imp = (idx === 0 ? fmt(i.q*i.price) : num(i.q*i.price));
     txt += i.q+' x '+i.name+'  '+imp+'\n';
   });
-  txt += '--------------------------\nSUBTOTAL: '+fmt(sub)+'\n';
-  if(PROP_ON) txt += 'PROPINA ('+PROP_PCT+'%): '+num(prop)+'\n';
+  txt += '-----
+    
+-------------\nSUBTOTAL: '+fmt(sub)+'\n';
+  if(IVA_ON) txt += 'IVA ('+PROP_PCT+'%): '+num(prop)+'\n';
   txt += 'TOTAL: '+fmt(tot)+'\n\n'+CONFIG.pie;
 
   showM(mHead('Cuenta · '+m.n)+
     '<div class="row2 noprint" style="margin-bottom:8px">'+
-      '<button class="btn '+(PROP_ON?'sec':'')+'" onclick="toggleProp(false)">Sin propina</button>'+
-      '<button class="btn '+(PROP_ON?'':'sec')+'" onclick="toggleProp(true)">Con propina ('+PROP_PCT+'%)</button>'+
+      '<button class="btn '+(IVA_ON?'sec':'')+'" onclick="toggleProp(false)">Sin IVA</button>'+
+      '<button class="btn '+(IVA_ON?'':'sec')+'" onclick="toggleProp(true)">Con IVA ('+IVA_PCT+'%)</button>'+
     '</div>'+
     '<div class="pre-ticket">'+txt+'</div>'+
     '<div class="row2 noprint">'+
@@ -663,7 +665,7 @@ function wspCuenta(){
     L.push(i.q+'x '+i.name+' = '+imp);
   });
   L.push('------------------', 'Subtotal: '+fmt(sub));
-  if(PROP_ON) L.push('Propina ('+PROP_PCT+'%): '+num(prop));
+  if(IVA_ON) L.push('iva ('+IVA_PCT+'%): '+num(prop));
   L.push('*TOTAL: '+fmt(tot)+'*', '', CONFIG.pie);
   wspGo(L.join('\n'), '');
 }
@@ -1163,7 +1165,7 @@ function wspCierre(){
     'Cuentas cobradas: '+S.ventas.length,
     'Efectivo: '+fmt(ef),
     'Tarjeta: '+num(tj),
-    'Propinas: '+num(prop),
+    'iva '+num(prop),
     '*TOTAL VENDIDO: '+fmt(tot)+'*'
   ];
   if(difs.length){
@@ -1265,8 +1267,8 @@ render();
   }
   const db = firebase.firestore();
 
-  // Referencias separadas para DUGOUT
-  const refBase     = db.collection("bares").doc("dugout").collection("datos");
+  // Referencias separadas para Quinta Lupita
+  const refBase     = db.collection("bares").doc("quinta lupita").collection("datos");
   const refCatalogo = refBase.doc("catalogo");
   const refMesas    = refBase.doc("mesas");
   const refConteo   = refBase.doc("conteo");
