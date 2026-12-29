@@ -986,7 +986,10 @@ function reimprimirVenta(idx){
     txt += i.q+' x '+i.name+'  '+imp+'\n';
   });
   txt += '--------------------------\nSUBTOTAL: '+fmt(v.subtotal!==undefined?v.subtotal:v.total)+'\n';
-  if(v.propina) txt += 'PROPINA: '+num(v.propina)+'\n';
+  if(pagado > 0){
+ txt += 'ABONADO: -'+num(pagado)+'\n';
+ txt += 'SALDO PENDIENTE: '+fmt(saldo)+'\n';
+}
   txt += 'TOTAL: '+fmt(v.total)+'\nPAGO: '+v.metodo+'\n\n'+CONFIG.pie;
   showM(mHead('Reimprimir · '+(v.no?'No. '+v.no:'Cuenta'))+
     '<div class="pre-ticket">'+txt+'</div>'+
