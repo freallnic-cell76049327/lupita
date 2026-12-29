@@ -1,1 +1,27 @@
+import json
 
+# 1. Generate manifest.json (archivo JSON para PWA, ya que en lupita.html está linkeado manifest.json)
+manifest = {
+  "name": "Quinta Lupita · POS",
+  "short_name": "Lupita POS",
+  "description": "Sistema POS y control de mesas para Quinta Lupita Diriamba",
+  "start_url": "./lupita.html",
+  "display": "standalone",
+  "background_color": "#0f0d0b",
+  "theme_color": "#14110f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "lupita.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "lupita.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
