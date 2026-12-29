@@ -635,7 +635,7 @@ function openCuenta(){
   });
   txt += '
     -------------\nSUBTOTAL: '+fmt(sub)+'\n';
-  if(IVA_ON) txt += 'IVA ('+IVA_PCT+'%): '+num(iva)+'\n';
+  if(IVA_ON) txt += 'IVA ('+IVA_PCT+'%): '+num(IVA)+'\n';
   txt += 'TOTAL: '+fmt(tot)+'\n\n'+CONFIG.pie;
 
   showM(mHead('Cuenta · '+m.n)+
