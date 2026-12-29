@@ -209,45 +209,120 @@ function autorizarAdmin(callback){
 actualizarBotonesAdmin();
 
 var CATS = [
-  ['nac',  'Cervezas nacionales',      'Cerveza Nac.', 0, 1],
-  ['intl', 'Cervezas internacionales', 'Cerveza Int.', 0, 1],
-  ['rtd',  'RTD / Cocteles',           'RTD',          0, 1],
-  ['taj',  'Tajadas y picadas',        'Tajadas',      0, 0],
-  ['can',  'Canastas',                 'Canasta',      0, 0],
-  ['alas', 'Alas',                     'Alas',         0, 0],
-  ['pla',  'Platos fuertes',           'Platos',       0, 0],
-  ['beb',  'Bebidas sin alcohol',      'Bebidas',      0, 1],
-  ['srv',  'Servicios / Extras',       'Extras',       1, 0]
+ ['esp', 'Especialidades', 'Especiales', 0, 0],
+ ['res', 'Carne de Res', 'Res', 0, 0],
+ ['cer', 'Cerdo', 'Cerdo', 0, 0],
+ ['pol', 'Pollo Rostizado y Crispy', 'Pollo', 0, 0],
+ ['ant', 'Antojitos', 'Antojitos', 0, 0],
+ ['mar', 'Mariscos', 'Mariscos', 0, 0],
+ ['beb', 'Refrescos y Bebidas', 'Bebidas', 0, 1],
+ ['cerv', 'Cervezas', 'Cervezas', 0, 1],
+ ['lic', 'Licores', 'Licores', 0, 1],
+ ['srv', 'Servicios / Extras', 'Extras', 1, 0]
 ];
 
 var DEF_PRODS = [
-  {id:'p1', cat:'nac', name:'Toña (Litro)', price:95, inv:1, u:12},
-  {id:'p2', cat:'nac', name:'Toña 12 oz', price:45, inv:1, u:24},
-  {id:'p3', cat:'nac', name:'Toña Lata', price:45, inv:1, u:24},
-  {id:'p4', cat:'nac', name:'Toña Light', price:45, inv:1, u:24},
-  {id:'p5', cat:'nac', name:'Victoria Clásica 12 oz', price:45, inv:1, u:24},
-  {id:'p6', cat:'nac', name:'Victoria Frost 12 oz', price:50, inv:1, u:24},
-  {id:'p7', cat:'nac', name:'Victoria Clásica Lata', price:45, inv:1, u:24},
-  {id:'p8', cat:'nac', name:'Cubetazo (6 u)', price:250, inv:1, u:1},
-  {id:'p9', cat:'intl', name:'Heineken', price:80, inv:1, u:24},
-  {id:'p10',cat:'intl', name:'Heineken 0.0', price:80, inv:1, u:24},
-  {id:'p11',cat:'intl', name:'Miller Lite', price:55, inv:1, u:24},
-  {id:'p12',cat:'intl', name:'Paulaner', price:100, inv:1, u:20},
-  {id:'p13',cat:'intl', name:'Sol', price:75, inv:1, u:24},
-  {id:'p14',cat:'rtd',  name:'Smirnoff Ice', price:75, inv:1, u:24},
-  {id:'p15',cat:'taj',  name:'Tajadas con queso', price:120, inv:0, u:1},
-  {id:'p16',cat:'taj',  name:'Tajadas de res', price:160, inv:0, u:1},
-  {id:'p17',cat:'can',  name:'Canasta de deditos', price:180, inv:0, u:1},
-  {id:'p18',cat:'alas', name:'Alas barbacoa', price:220, inv:0, u:1},
-  {id:'p19',cat:'pla',  name:'Churrasco', price:320, inv:0, u:1},
-  {id:'p20',cat:'beb',  name:'Gaseosa 12 oz', price:35, inv:1, u:24},
-  {id:'p21',cat:'beb',  name:'Agua embotellada', price:25, inv:1, u:24},
-  {id:'p22',cat:'srv',  name:'Descorche', price:150, inv:0, u:1},
-  {id:'p23',cat:'srv',  name:'Hielo extra', price:50, inv:0, u:1},
-  {id:'p24',cat:'srv',  name:'Empaque para llevar', price:15, inv:0, u:1},
-  {id:'p25',cat:'srv',  name:'Delivery', price:80, inv:0, u:1}
-];
+ // Especialidades para compartir
+ {id:'p1', cat:'esp', name:'Variado Familiar', price:1900, inv:0, u:1},
+ {id:'p2', cat:'esp', name:'Parrillada', price:850, inv:0, u:1},
 
+ // Carne de Res
+ {id:'p3', cat:'res', name:'Churrasco', price:375, inv:0, u:1},
+ {id:'p4', cat:'res', name:'Jalapeño', price:375, inv:0, u:1},
+ {id:'p5', cat:'res', name:'Carne Asada', price:250, inv:0, u:1},
+
+ // Cerdo
+ {id:'p6', cat:'cer', name:'Lomo de Cerdo a la Plancha', price:325, inv:0, u:1},
+ {id:'p7', cat:'cer', name:'Cerdo Asado', price:225, inv:0, u:1},
+ {id:'p8', cat:'cer', name:'Costillas de Cerdo Fritas', price:225, inv:0, u:1},
+
+ // Pollo Rostizado Crispy y Pollo
+ {id:'p9', cat:'pol', name:'Súper Combo (12 pzas)', price:850, inv:0, u:1},
+ {id:'p10', cat:'pol', name:'Combo 1 (8 pzas)', price:625, inv:0, u:1},
+ {id:'p11', cat:'pol', name:'Combo 2 (5 pzas)', price:425, inv:0, u:1},
+ {id:'p12', cat:'pol', name:'Combo 3 (3 pzas)', price:245, inv:0, u:1},
+ {id:'p13', cat:'pol', name:'Pechuga a la Plancha', price:300, inv:0, u:1},
+ {id:'p14', cat:'pol', name:'Pechuga Empanizada', price:300, inv:0, u:1},
+ {id:'p15', cat:'pol', name:'Alitas de Pollo Fritas', price:325, inv:0, u:1},
+ {id:'p16', cat:'pol', name:'Churritos de Pollo', price:275, inv:0, u:1},
+ {id:'p17', cat:'pol', name:'Consomé de Pollo', price:130, inv:0, u:1},
+
+ // Antojitos
+ {id:'p18', cat:'ant', name:'Mixto Especial', price:450, inv:0, u:1},
+ {id:'p19', cat:'ant', name:'Plato Mixto 1', price:300, inv:0, u:1},
+ {id:'p20', cat:'ant', name:'Plato Mixto 2', price:300, inv:0, u:1},
+ {id:'p21', cat:'ant', name:'Tostones con Queso (8)', price:195, inv:0, u:1},
+ {id:'p22', cat:'ant', name:'Tostones Rellenos (6)', price:215, inv:0, u:1},
+ {id:'p23', cat:'ant', name:'Papas Fritas con Crema', price:110, inv:0, u:1},
+ {id:'p24', cat:'ant', name:'Hamburguesa de Pollo', price:150, inv:0, u:1},
+ {id:'p25', cat:'ant', name:'Sopa Maruchan', price:85, inv:0, u:1},
+
+ // Mariscos
+ {id:'p26', cat:'mar', name:'Sopa de Mariscos', price:380, inv:0, u:1},
+ {id:'p27', cat:'mar', name:'Pescado Entero Frito', price:380, inv:0, u:1},
+ {id:'p28', cat:'mar', name:'Camarones Empanizados (6)', price:350, inv:0, u:1},
+ {id:'p29', cat:'mar', name:'Camarones al Ajillo (6)', price:350, inv:0, u:1},
+ {id:'p30', cat:'mar', name:'Camarones en Salsa Roja (6)', price:355, inv:0, u:1},
+ {id:'p31', cat:'mar', name:'Filete Curvina Empanizada', price:350, inv:0, u:1},
+ {id:'p32', cat:'mar', name:'Filete Curvina al Ajillo', price:350, inv:0, u:1},
+ {id:'p33', cat:'mar', name:'Churritos de Pescado', price:325, inv:0, u:1},
+ {id:'p34', cat:'mar', name:'Cóctel de Camarones', price:275, inv:0, u:1},
+ {id:'p35', cat:'mar', name:'Huevos de Tortuga (1/2 doc)', price:250, inv:0, u:1},
+ {id:'p36', cat:'mar', name:'Huevos de Tortuga (1 doc)', price:500, inv:0, u:1},
+
+ // Refrescos y Bebidas
+ {id:'p37', cat:'beb', name:'Gaseosa 8 oz', price:30, inv:1, u:24},
+ {id:'p38', cat:'beb', name:'Gaseosa 2 L', price:90, inv:1, u:8},
+ {id:'p39', cat:'beb', name:'Gaseosa 3 L', price:100, inv:1, u:6},
+ {id:'p40', cat:'beb', name:'Refresco Natural', price:60, inv:0, u:1},
+ {id:'p41', cat:'beb', name:'Té de Jamaica', price:50, inv:0, u:1},
+ {id:'p42', cat:'beb', name:'Agua Embotellada', price:50, inv:1, u:24},
+ {id:'p43', cat:'beb', name:'Jugo Enlatado', price:50, inv:1, u:24},
+ {id:'p44', cat:'beb', name:'Café Colado', price:25, inv:0, u:1},
+ {id:'p45', cat:'beb', name:'Piña Colada', price:250, inv:0, u:1},
+
+ // Cervezas (separadas por nombre)
+ {id:'p46', cat:'cerv', name:'Toña', price:70, inv:1, u:24},
+ {id:'p47', cat:'cerv', name:'Toña Litro', price:110, inv:1, u:12},
+ {id:'p48', cat:'cerv', name:'Victoria', price:70, inv:1, u:24},
+ {id:'p49', cat:'cerv', name:'Victoria Litro', price:110, inv:1, u:12},
+ {id:'p50', cat:'cerv', name:'Frost', price:70, inv:1, u:24},
+ {id:'p51', cat:'cerv', name:'Frost Litro', price:110, inv:1, u:12},
+ {id:'p52', cat:'cerv', name:'Smirnoff Ice', price:95, inv:1, u:24},
+ {id:'p53', cat:'cerv', name:'Heineken', price:95, inv:1, u:24},
+ {id:'p54', cat:'cerv', name:'Sol', price:95, inv:1, u:24},
+ {id:'p55', cat:'cerv', name:'Bamboo', price:70, inv:1, u:24},
+ {id:'p56', cat:'cerv', name:'Seltzer', price:70, inv:1, u:24},
+ {id:'p57', cat:'cerv', name:'Corona', price:110, inv:1, u:24},
+ {id:'p58', cat:'cerv', name:'Michelada Lata', price:75, inv:0, u:1},
+ {id:'p59', cat:'cerv', name:'Michelada Mix', price:85, inv:0, u:1},
+
+ // Licores
+ {id:'p60', cat:'lic', name:'Gran Reserva Litro', price:850, inv:1, u:1},
+ {id:'p61', cat:'lic', name:'Gran Reserva Media', price:425, inv:1, u:1},
+ {id:'p62', cat:'lic', name:'Gran Reserva Cuarto', price:225, inv:1, u:1},
+ {id:'p63', cat:'lic', name:'Gran Reserva Trago', price:70, inv:0, u:1},
+ {id:'p64', cat:'lic', name:'Ultra Lite Litro', price:700, inv:1, u:1},
+ {id:'p65', cat:'lic', name:'Ultra Lite Media', price:350, inv:1, u:1},
+ {id:'p66', cat:'lic', name:'Ultra Lite Cuarto', price:180, inv:1, u:1},
+ {id:'p67', cat:'lic', name:'Ultra Lite Trago', price:60, inv:0, u:1},
+ {id:'p68', cat:'lic', name:'Ron Plata Litro', price:390, inv:1, u:1},
+ {id:'p69', cat:'lic', name:'Ron Plata Media', price:195, inv:1, u:1},
+ {id:'p70', cat:'lic', name:'Whisky JW Rojo Litro', price:1700, inv:1, u:1},
+ {id:'p71', cat:'lic', name:'Whisky JW Rojo Media', price:900, inv:1, u:1},
+ {id:'p72', cat:'lic', name:'Whisky JW Rojo Cuarto', price:475, inv:1, u:1},
+ {id:'p73', cat:'lic', name:'Whisky JW Rojo Trago', price:120, inv:0, u:1},
+ {id:'p74', cat:'lic', name:'Tequila Litro', price:1700, inv:1, u:1},
+ {id:'p75', cat:'lic', name:'Tequila Media', price:900, inv:1, u:1},
+ {id:'p76', cat:'lic', name:'Tequila Cuarto', price:475, inv:1, u:1},
+ {id:'p77', cat:'lic', name:'Tequila Trago', price:120, inv:0, u:1},
+
+ // Servicios / Extras
+ {id:'p78', cat:'srv', name:'Descorche', price:150, inv:0, u:1},
+ {id:'p79', cat:'srv', name:'Hielo extra', price:50, inv:0, u:1},
+ {id:'p80', cat:'srv', name:'Empaque para llevar', price:15, inv:0, u:1},
+ {id:'p81', cat:'srv', name:'Delivery', price:80, inv:0, u:1}
+];
 function loadState(){
   try{
     var s = JSON.parse(localStorage.getItem(CONFIG.key));
