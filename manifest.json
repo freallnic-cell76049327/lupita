@@ -1,7 +1,7 @@
  { "name": "Quinta Lupita · POS",
   "short_name": "Lupita POS",
   "description": "Sistema POS y control de mesas para Quinta Lupita Diriamba",
-  "start_url": "./lupita.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f0d0b",
   "theme_color": "#14110f",
