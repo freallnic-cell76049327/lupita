@@ -619,14 +619,14 @@ function doMover(){
 
 // === CUENTA Y COBRO ===
 function calcProp(sub){
-  return PROP_ON ? Math.round(sub * (PROP_PCT / 100)) : 0;
+  return IVA_ON ? Math.round(sub * (PROP_PCT / 100)) : 0;
 }
 function toggleProp(on){ PROP_ON = on; openCuenta(); }
 
 function openCuenta(){
   var m = mesa(), sub = mesaTotal(m);
   if(!sub){ showMsg('Mesa vacía', 'Esta mesa no tiene consumos.'); return; }
-  var prop = calcProp(sub), tot = sub + prop;
+  var IVA = calcIVA(sub), tot = sub + prop;
   var d = new Date();
   var txt = CONFIG.nombre.toUpperCase()+'\n'+m.n+(m.mesero?' · '+m.mesero:'')+'\n'+d.toLocaleDateString('es-NI')+' '+d.toLocaleTimeString('es-NI',{hour:'2-digit',minute:'2-digit'})+'\n--------------------------\n';
   m.items.forEach(function(i, idx){
@@ -657,7 +657,7 @@ function openCuenta(){
 }
 
 function wspCuenta(){
-  var m = mesa(), sub = mesaTotal(m), prop = calcProp(sub), tot = sub + prop;
+  var m = mesa(), sub = mesaTotal(m), IVA = calcProp(sub), tot = sub + iva;
   var L = ['*'+CONFIG.nombre+'*', m.n+(m.mesero?' - '+m.mesero:''), '------------------'];
   m.items.forEach(function(i, idx){
     var imp = (idx === 0 ? fmt(i.q*i.price) : num(i.q*i.price));
@@ -761,7 +761,7 @@ function confirmParcial(saldo){
  openCuenta();
 }
 function cobrar(metodo, efVal, tjVal){
-  var m = mesa(), sub = mesaTotal(m), prop = calcProp(sub), tot = sub + prop;
+  var m = mesa(), sub = mesaTotal(m), iva = calcProp(sub), tot = sub + iva;
   var ef = (metodo==='Efectivo') ? tot : (metodo==='Mixto' ? (efVal||0) : 0);
   var tj = (metodo==='Tarjeta') ? tot : (metodo==='Mixto' ? (tjVal||0) : 0);
   S.seq = (S.seq || S.ventas.length || 0) + 1;
